@@ -1,36 +1,22 @@
-## O que muda?
+## O que muda
 
-Descreva o objetivo e as principais alterações.
+<!-- Descreva a mudança em 2-3 linhas. -->
 
-## Por que a mudança é necessária?
+## Preview
 
-Inclua referência a issue, feedback da equipe ou problema observado.
+<!-- Cole o link do preview da Vercel desta branch. Lembre: preview pode pedir login (SSO). -->
 
-## Como testar
+## Checklist
 
-- [ ] Executei npm run build.
-- [ ] Executei npm run test:a11y e registrei falhas conhecidas.
-- [ ] Revisei a mudança no celular (aprox. 375 px).
-- [ ] Revisei a mudança no desktop (aprox. 1440 px).
-- [ ] Testei navegação por teclado e foco.
-- [ ] Revisei contraste e legibilidade em estados interativos.
-- [ ] Conferi links, mídia e fallback aplicáveis.
+- [ ] Mudança feita em branch separada (não direto na `main`)
+- [ ] Validei visualmente no computador
+- [ ] Validei visualmente no celular (marquee em uma linha, fotos 4/3, sem rolagem horizontal)
+- [ ] Nenhuma seção mudou de cor de fundo sem querer (divs fechadas!)
+- [ ] Fotos novas comprimidas, com `alt` descritivo e ponto focal conferido
+- [ ] Autorização de imagem confirmada para fotos com crianças identificáveis
+- [ ] Nenhum PIX/telefone/número novo sem confirmação da equipe
+- [ ] Regras de design respeitadas (ver docs/DESIGN_SYSTEM.md)
 
-## Se houve mudança editorial ou de mídia
+## Observações
 
-- [ ] Fonte e data verificadas.
-- [ ] Conteúdo aprovado por responsável do GRIS.
-- [ ] Fotos com permissão de uso, legenda, crédito e alt.
-- [ ] Informações de contato e indicadores confirmados.
-
-## Documentação afetada
-
-Indique arquivos atualizados (README, docs/, ACCESSIBILITY.md) ou explique por que não se aplica.
-
-## Evidências
-
-Anexe capturas mobile/desktop, logs ou etapas de reprodução, **sem dados pessoais sensíveis**.
-
-## Pendências ou riscos
-
-Liste pontos que ainda exigem revisão e não silencie resultados de teste.
+<!-- Algo que o responsável precisa saber antes de aprovar o merge. -->

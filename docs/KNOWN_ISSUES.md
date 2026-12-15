@@ -1,52 +1,21 @@
-# Problemas conhecidos e prioridades
+# Problemas conhecidos e pendências
 
-Estado observado em **04/11/2026**, baseado na árvore atual e em logs do GitHub Actions. Este documento distingue problemas confirmados em execução de riscos ou pendências institucionais.
+Atualizado para refletir o site atual (arquivo único). Itens do app React antigo foram removidos daqui porque aquele código não roda mais.
 
-## P0 — Bloqueios para afirmar qualidade validada
+## Pendências
 
-### 1. CI vermelho apesar do build passar
+1. **Branch `feat/fotos-drive` não mergeada.** Fotos reais das oficinas, seção 04 reformulada sem imagem e marquee nova estão só no preview, aguardando validação e aprovação de merge.
+2. **Autorização de imagem das crianças** a confirmar com a equipe antes de publicar fotos com closes identificáveis.
+3. **Marca d'água "GRIS"** nas fotos da oficina de sandálias (canto inferior) — pode brigar com as formas sobrepostas; posicionar a forma cobrindo ou aceitar como assinatura.
+4. **Limpeza do legado React** (`src/`, `package.json`, `tests/`, `public/`) pendente; requer aprovação explícita.
+5. **Veredito da Google Sans Flex nos títulos** pendente.
+6. **Peso do `index.html`** (~3,2 MB, imagens em base64): cada foto nova aumenta o arquivo e o tempo de carregamento. Comprimir sempre.
+7. **Sem testes automatizados** sobre o site atual; a suíte antiga era do app React. Validação é manual (ver TESTING.md).
+8. **Preview da Vercel com login (SSO):** validação externa pode travar na tela de login.
+9. Pastas de fotos vazias no Drive de origem (Desenho; Shampoo e sabão ecológico) e ausência de foto ampla só do território e de retratos formais da equipe.
 
-[GitHub Actions #41903199125](https://github.com/neoonzy/gris/actions/runs/41903199125), commit 8d60625: npm install, build e instalação Chromium passaram, mas houve **6 falhas em 22 verificações** (três testes em dois projetos).
+## Resolvidos recentemente (não reintroduzir)
 
-- Axe detectou inconsistência entre nome acessível e texto visível nos links de reportagens.
-- Teste do menu usa locator global com nome "O GRIS" e falha por ambiguidade.
-- Teste de fundo de doações espera cinza antigo, enquanto o código atual usa laranja #C34E1B.
-
-**Ação:** corrigir o markup acessível, ajustar o escopo do teste do menu e atualizar expectativas cromáticas após avaliação real de contraste; reexecutar tudo. Evitar simplesmente desativar regras.
-
-### 2. Licenciamento de fotografias pendente
-
-As duas fotos ainda são carregadas de domínio de jornal. O fallback protege a interface, mas não resolve direitos autorais nem disponibilidade. **Ação:** obter arquivos autorizados e hospedar localmente com crédito e alt.
-
-### 3. Informações institucionais não validadas
-
-Contatos, endereço, relacionamento com parceiros e indicadores no código devem ser confirmados com a equipe antes de apresentação pública definitiva.
-
-## P1 — Qualidade e manutenção
-
-- **Ausência de lockfile:** dependências instaladas com npm install podem variar dentro dos intervalos declarados.
-- **CSS acumulado:** style.css e visual-direction.css contêm overrides e media queries sobrepostas; é fácil mudar um valor que perde precedência.
-- **Aplicação monolítica:** conteúdo e quase todos os componentes estão em src/App.jsx.
-- **Teste insuficiente entre navegadores:** só há Playwright Chromium; não cobre Safari real/iOS, Firefox e leitores de tela.
-- **Formulário mailto:** não oferece entrega garantida nem confirmação real de envio.
-- **Marca raster em SVG:** difícil editar cores com fidelidade; verificar vetor original.
-
-## P2 — Melhorias futuras dependentes de decisão
-
-- CMS ou dados editoriais desacoplados do JSX, se houver volume de publicação.
-- Processo institucional de doação e voluntariado, com privacidade apropriada.
-- Política de privacidade e licença de código/mídias aprovadas.
-- Metadados sociais, favicon institucional e política de indexação/SEO, conforme necessidade.
-- Registro claro do ambiente/domínio de produção e responsável pela publicação.
-- Testes de desempenho, integração de verificações de links e monitoramento de disponibilidade.
-
-## Ordem sugerida
-
-1. Corrigir barreiras reais de acessibilidade e alinhar testes à paleta aprovada.
-2. Obter mídia autorizada e validar contatos/conteúdo.
-3. Fazer revisão manual em celulares e desktop; registrar resultados de testes.
-4. Definir deploy e manter um lockfile.
-5. Consolidar CSS e modularizar conteúdo, com screenshots e regressão visual.
-6. Evoluir funcionalidades somente após avaliação de necessidade.
-
-As prioridades são técnicas, não um cronograma aprovado. Atualize o status quando cada item for resolvido. Veja [Testes](TESTING.md) e [Operação](OPERATIONS.md).
+- Marquee com fim visível no desktop e faixa deslizável com começo/fim no celular → marquee infinita via JS.
+- Fotos de seção gigantes/mal enquadradas no desktop → largura total com altura limitada a 480px e ponto focal manual.
+- Seções brancas herdando fundo verde da marquee por divs não fechadas → estrutura da marquee reconstruída; conferir balanço de divs ao editar.

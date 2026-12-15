@@ -1,55 +1,31 @@
-# Solução de problemas
+# Problemas comuns e soluções
 
-## Vite ou PostCSS não inicia
+## Seções brancas ficaram verdes (ou herdaram cor de outra seção)
 
-**Sintoma:** erro [vite] Internal server error: [postcss] Unknown word, com indicação de linha em CSS.
+Causa clássica: **divs não fechadas**. Se o bloco da marquee (fundo verde) ficar sem fechar, as seções seguintes ficam aninhadas dentro dela e herdam o fundo. Já aconteceu ao duplicar grupos da marquee com substituição automática.
 
-**Causa comum:** seletor incompleto, vírgula solta, chave faltando ou regra mal formada. Houve um incidente anterior em um bloco @media (prefers-reduced-motion: reduce), depois corrigido.
+**Como resolver:** confira o balanço de `<div>`/`</div>` do trecho editado (contar aberturas e fechamentos), reconstrua o bloco limpo se necessário e só então suba. Nunca duplique blocos com regex sem conferir a estrutura resultante.
 
-Passos:
+## Foto de seção gigante ou mal enquadrada no desktop
 
-1. Localizar a linha e inspecionar as linhas anteriores (o problema pode começar antes do ponto indicado).
-2. Verificar vírgulas finais de seletores, abertura de bloco e fechamento de chaves.
-3. Lembrar que src/style.css é carregado antes de src/visual-direction.css.
-4. Rodar npm run build depois da correção.
-5. Se o erro persistir, copiar o trecho de log sem dados privados para uma issue.
+Foto em largura total sem limite de altura vira uma faixa enorme no monitor, e o corte central automático pode comer o assunto (principalmente foto vertical cortada para horizontal).
 
-## Mudei a cor mas nada aconteceu
+**Como resolver:** fotos de seção usam largura total com **altura limitada a 480px no desktop** e proporção **4/3 no celular**, com **ponto focal manual** (`object-position: center 30%`, `center bottom` etc., conforme onde está o assunto). Confira sempre nos dois tamanhos.
 
-Inspecione o elemento no navegador: a cascata pode estar recebendo regra posterior do visual-direction.css, uma media query ou declaração !important. Não empilhe mais overrides sem diagnosticar a origem.
+## Marquee com fim visível / parando
 
-## O build passou, mas o GitHub Actions ficou vermelho
+Com poucas repetições do lema, em tela larga aparece o fim da faixa antes do loop. Pausa no hover também já fez a faixa "parar" no meio da página.
 
-O workflow faz build e depois roda Playwright. Em [41903199125](https://github.com/neoonzy/gris/actions/runs/41903199125), build passou e testes falharam. Abra a execução, entre no job build-and-a11y e procure a etapa de testes, error-context e trace. Consulte [Testes](TESTING.md).
+**Como resolver:** a marquee atual é **dirigida por JavaScript** com várias repetições idênticas do grupo e deslocamento em módulo da largura de um grupo — loop sem buraco. No celular, o movimento vem do scroll da página. Não volte para animação CSS com poucas repetições nem reative pausa no hover sem testar em tela larga.
 
-## Os testes do menu falham ao procurar "O GRIS"
+## Preview da Vercel pede login
 
-O nome aparece em vários links da página. Restrinja a busca ao elemento de navegação móvel e use correspondência exata; depois confirme se o foco realmente foi movido para o primeiro item.
+É a proteção SSO dos previews. Quem valida precisa estar logado na Vercel (conta/time do projeto). Não é erro do site nem do deploy.
 
-## A cor esperada pelo teste não é a cor do site
+## Editor travando ao abrir o index.html
 
-Existem verificações que comparam strings rgb fixas. O tema atual mudou e testes anteriores podem ter ficado obsoletos. Confirme primeiro a cor aprovada e a legibilidade, depois ajuste o teste; não force o design a um valor antigo.
+O arquivo tem ~3,2 MB por causa das imagens em base64. Evite abrir/rolar o arquivo inteiro com quebra de linha automática; faça buscas pontuais e edições localizadas. Ao adicionar fotos, comprima antes (largura máxima ~1100–1500px, JPEG qualidade ~78) para não inflar o arquivo.
 
-## Axe acusa nome de link inconsistente
+## Deploy saiu mas produção não mudou
 
-Um aria-label pode esconder parte do texto visível. Inspecione o link completo e use preferencialmente o conteúdo visível como nome acessível, com indicador de nova aba acrescentado sem substituir o título.
-
-## Uma foto não carrega
-
-As imagens vêm de URLs externas; podem estar indisponíveis ou bloquear hotlink. O componente Photo mostra um fallback quando a requisição falha. Conferir URL, rede, direitos de uso e legenda; preferir versão local autorizada.
-
-## O formulário não enviou nada
-
-O botão de voluntariado **não envia ao servidor**. Ele usa mailto: para abrir um cliente de e-mail. Verifique se existe um aplicativo de e-mail configurado; em caso contrário, escreva ao endereço exibido no site. O estado de sucesso visual não é recibo de entrega.
-
-## Menu cobre conteúdo / não alcanço o último link
-
-Testar viewport de pouca altura; confirmar altura e rolagem da navegação, estado open, inert e resize em 1100 px. Evitar min-height maior que a viewport.
-
-## Alterações não apareceram após git pull
-
-Verifique branch atual, alterações locais, último commit, dependências e cache do Vite/navegador. Execute npm run build para distinguir problema de código de cache. Não apague arquivos de trabalho não versionados sem antes inspecioná-los.
-
-## Erro em ambiente de produção
-
-Confirmar provedor, build command, diretório dist/, URL, arquivos estáticos e logs do deploy. O repositório não registra provedor de hospedagem efetivamente ativo; consulte [Publicação](DEPLOYMENT.md).
+Confira se o deploy foi da branch certa: produção vem da **`main`**. Branch de feature gera só preview. Merge na `main` é o que publica — e só com aprovação explícita.
