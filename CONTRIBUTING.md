@@ -1,47 +1,39 @@
-# Contribuindo para o GRIS
+# Como contribuir
 
-Contribuições devem proteger a legibilidade, o caráter comunitário e a precisão institucional do site. Mudanças visuais e editoriais são tão importantes quanto o código.
+Obrigado por ajudar a manter o site do GRIS Solidário. Antes de mexer, leia o [Guia de manutenção](docs/GUIA_DE_MANUTENCAO.md).
 
-## Preparação
+## Regras básicas
 
-1. Leia o [README](README.md), [Arquitetura](docs/ARCHITECTURE.md) e [Design system](docs/DESIGN_SYSTEM.md).
-2. Use Node.js 22 e instale dependências com npm install.
-3. Rode npm run dev para revisar no navegador.
-4. Antes de enviar uma alteração, rode npm run build e npm run test:a11y; anexe no PR os resultados, inclusive falhas.
-5. Não inclua dados pessoais de voluntários, crianças, famílias ou usuários em issues, commits ou screenshots.
+1. **Nunca edite direto na `main`.** Crie uma branch separada (ex.: `feat/nome-curto`, `fix/nome-curto`).
+2. O site atual é o **`index.html` único e autocontido**. Os arquivos do app React antigo (`src/`, `package.json`, `tests/`, `public/`) não são usados — não edite nem apague sem aprovação.
+3. Gere um **preview na Vercel** da sua branch e valide visualmente no computador **e** no celular.
+4. **Merge só com aprovação explícita** do responsável pelo site.
+5. Não publique chave PIX, QR Code ou telefone sem confirmação da equipe do GRIS (ver [docs/CONTENT.md](docs/CONTENT.md)).
+6. Fotos com crianças identificáveis em primeiro plano só com autorização de imagem confirmada (ver [docs/PRIVACY_AND_ASSETS.md](docs/PRIVACY_AND_ASSETS.md)).
 
-## Fluxo de contribuição
+## Passo a passo
 
-- Crie uma branch para sua mudança, por exemplo feat/novo-registro, docs/revisao-conteudo ou fix/menu-teclado.
-- Faça alterações pequenas, com mensagem de commit descritiva.
-- Abra um Pull Request contra main explicando objetivo, mudanças, impacto em mobile/desktop e testes realizados.
-- Para UI, forneça capturas em pelo menos 375 e 1440 px, se possível; para alterações de texto, informe a fonte e a pessoa que aprovou o conteúdo.
-- Antes do merge, confirme que links, acessibilidade, responsividade e documentação continuam consistentes.
-- Não contorne nem silencie testes para produzir um status verde.
+```bash
+git clone https://github.com/neoonzy/gris.git
+cd gris
+git checkout -b feat/minha-mudanca
+# edite o index.html (ou a documentação)
+# abra o index.html no navegador para conferir
+git add index.html
+git commit -m "feat: descrição curta da mudança"
+git push origin feat/minha-mudanca
+```
 
-## Critérios de revisão
+Depois, abra um Pull Request descrevendo o que mudou e cole o link do preview da Vercel. O template de PR já traz o checklist.
 
-**Conteúdo:** informação confirmada; números acompanhados de data/fonte; autorização e crédito de fotos; endereço/e-mail revisados; linguagem acessível.
+## Commits
 
-**Código:** preservar semântica, uso do teclado, foco, estados de movimento reduzido e contraste; evitar dependências desnecessárias e CSS duplicado.
+Mensagens curtas em português, no padrão `feat:`, `fix:`, `docs:`, `chore:` seguido de descrição no imperativo. Exemplo: `fix: marquee infinita no desktop e guiada pelo scroll no celular`.
 
-**Design:** respeitar as escolhas editoriais atuais; não reintroduzir grafismos sobrepostos, cartões arbitrários ou mudanças de cor que prejudiquem legibilidade.
+## O que conferir antes de pedir merge
 
-**Testes:** rodar build e verificações; anotar ambientes e resultados. O CI já apresenta falhas conhecidas, detalhadas em [Problemas conhecidos](docs/KNOWN_ISSUES.md).
-
-## Convenções atuais
-
-- A aplicação usa JavaScript/JSX, não TypeScript.
-- As seções e conteúdos estão no src/App.jsx; uma futura modularização deve ser planejada e não presumida nesta documentação.
-- CSS de base: src/style.css; customizações visuais: src/visual-direction.css, importado depois.
-- Utilizar nomes de componentes e props claros, conteúdo em pt-BR e links com texto significativo.
-- Evitar adicionar informações privadas, credenciais, tracking ou recursos de terceiros sem aprovação.
-
-## Documentação obrigatória por mudança
-
-- Novas seções ou interações: atualizar [Arquitetura](docs/ARCHITECTURE.md) e [Testes](docs/TESTING.md).
-- Cores, fontes, breakpoints, componentes: atualizar [Design system](docs/DESIGN_SYSTEM.md).
-- Textos, números, fotos, campanhas: atualizar [Conteúdo](docs/CONTENT.md).
-- Deploy, env vars, serviços: atualizar [Publicação](docs/DEPLOYMENT.md) e [Privacidade](docs/PRIVACY_AND_ASSETS.md), conforme o caso.
-
-**Licenciamento:** não existe LICENSE no estado inspecionado. Não assumir licença open source ou autorizações para a marca/fotos.
+- [ ] Página abre sem erro e sem imagem quebrada
+- [ ] Computador e celular conferidos (layout, fotos, marquee)
+- [ ] Nenhuma seção mudou de cor de fundo sem querer
+- [ ] Textos alternativos (`alt`) das fotos novas preenchidos
+- [ ] Nenhum dado novo (PIX, telefone, números) sem fonte/confirmação
